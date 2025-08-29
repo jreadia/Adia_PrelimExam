@@ -1,0 +1,37 @@
+---
+- hosts: all
+  become: true
+  tasks:
+
+  - name: Install latest python3 and pip3
+    apt:
+      name: python3-pip
+      state: latest
+
+  - name: Set pip3 as default pip
+    alternatives:
+      name: pip
+      path: /usr/bin/pip
+    ignore_errors: yes
+
+  - name: Set python3 as default python
+    alternatives:
+      name: python
+      path: /usr/bin/python3
+    ignore_errors: yes
+
+  - name: Install Java open-jdk
+    apt:
+      name: default-jdk
+      state: present
+
+  - name: Install MariaDB
+    apt:
+      name: mariadb-server
+      state: present
+
+  - name: Ensure MariaDB is started
+    systemd:
+      name: mariadb-server
+      state: started
+      enabled: yes
